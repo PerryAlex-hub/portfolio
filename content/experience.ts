@@ -24,10 +24,10 @@ export const experience: Role[] = [
     role: "Full-stack engineer",
     period: "Jul 2025 – Present",
     summary:
-      "Building the learning platform across web, mobile and backend, from AI study tools to live group study.",
+      "Building the learning platform across web, mobile and backend, from live group study to the systems behind it.",
     highlights: [
-      "Built the AI tutor, quizzes and summaries that work from a student's own lectures.",
-      "Made lecture processing pick up where it stopped, so a failed AI job never starts over.",
+      "Built the group voice calls and the live quiz competitions, with fair timing and scores decided on the server.",
+      "Made lecture processing recover by itself when a job stalls.",
     ],
   },
   {

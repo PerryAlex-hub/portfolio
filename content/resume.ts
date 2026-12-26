@@ -25,8 +25,7 @@ export const resume = {
         "Built a concurrency-safe credit ledger in FastAPI and PostgreSQL, using row-level locks and idempotency keys so parallel or retried requests cannot overspend or double-charge.",
         "Integrated Stripe subscriptions with idempotent webhooks and a daily reconciliation job that flags billing mismatches.",
         "Designed fault-tolerant webhook pipelines with background processing and nightly recovery of missed events.",
-        "Encrypted stored API credentials with key-rotation support, and wrote 2,200+ automated pytest tests.",
-        "Deliver features end to end, from schema design and REST APIs to Next.js and TypeScript interfaces.",
+        "Deliver features end to end, from schema and REST APIs to Next.js and TypeScript screens, backed by 2,200+ pytest tests.",
       ],
     },
     {
@@ -64,8 +63,8 @@ export const resume = {
       place: "Next.js, React Native, Express.js, PostgreSQL, Redis",
       href: "https://www.qademy.app",
       points: [
-        "Co-built a study platform live on web, iOS and Android; built its AI tutor's retrieval (RAG) on pgvector with an HNSW index, caching embeddings and results in Redis to avoid repeat AI calls.",
-        "Made the BullMQ document pipeline resumable, so a failed AI job continues from its last finished stage.",
+        "Co-built a study platform live on web, iOS and Android; engineered its group voice calls on WebRTC and Cloudflare's SFU, using Redis distributed locks to keep each call's state consistent.",
+        "Built a live quiz competition engine with server-side timing and PostgreSQL advisory locks that prevent double scoring, plus BullMQ document workers that detect and recover stalled jobs.",
       ],
     },
     {
