@@ -11,8 +11,6 @@ type Entry = {
 
 export const resume = {
   title: "Full-stack software engineer",
-  summary:
-    "Full-stack engineer who takes products from database schema to shipped interface with TypeScript, React, Next.js, Node.js and Python. Experienced in third-party integrations, payments, real-time collaboration and AI features in production.",
   contact: [
     { label: profile.email, href: `mailto:${profile.email}` },
     { label: "LinkedIn", href: profile.linkedin },
@@ -24,9 +22,11 @@ export const resume = {
       place: "Mago Pro",
       period: "Jun 2026 – Present",
       points: [
-        "Built the email and phone hub for a field-service SaaS with FastAPI, async SQLAlchemy, PostgreSQL and Celery, matching each call, text and email to its client; signed webhooks are deduplicated and a nightly job recovers dropped events.",
-        "Designed the AI credit ledger and Stripe add-on billing around a reserve-then-settle flow with row-level locks and idempotency keys, so simultaneous requests cannot overspend a balance or charge a customer twice.",
-        "Shipped complete modules across the REST API and Next.js app, including video-interview hiring, subcontractor bidding and equipment rentals, with pytest coverage, and built the internal admin dashboard from scratch.",
+        "Built a concurrency-safe credit ledger in FastAPI and PostgreSQL, using row-level locks and idempotency keys so parallel or retried requests cannot overspend or double-charge.",
+        "Integrated Stripe subscriptions with idempotent webhooks and a daily reconciliation job that flags billing mismatches.",
+        "Designed fault-tolerant webhook pipelines with background processing and nightly recovery of missed events.",
+        "Encrypted stored API credentials with key-rotation support, and wrote 2,200+ automated pytest tests.",
+        "Deliver features end to end, from schema design and REST APIs to Next.js and TypeScript interfaces.",
       ],
     },
     {
@@ -34,8 +34,8 @@ export const resume = {
       place: "VenturSeed",
       period: "Jan 2026 – Mar 2026",
       points: [
-        "Built the admin panel for IntelliToggle, a feature-flag platform, in Nuxt.js with product and backend engineers, and improved frontend performance by cutting component render time by 25%.",
-        "Engineered the real-time notification pipeline with Python, the Firebase Admin SDK and Cloud Messaging, serving 1,000+ active users at 99.9% uptime.",
+        "Created 15+ reusable Nuxt.js modules for the admin panel of IntelliToggle, a feature-flag platform.",
+        "Engineered real-time push notifications for 1,000+ active users with Python, Firebase Admin SDK and Cloud Messaging.",
       ],
     },
     {
@@ -43,20 +43,38 @@ export const resume = {
       place: "EvexAI",
       period: "Feb 2024 – Dec 2025",
       points: [
-        "Built a 3D AI interviewer that holds spoken interviews with candidates in the browser, using Next.js, WebRTC and the OpenAI API, giving recruiters structured evaluations and cutting manual screening time by 40%.",
-        "Developed the Node.js and Express.js services behind the hiring pipeline, from candidate selection to email outreach, deployed on AWS EC2 and Lambda through automated CI/CD.",
+        "Built a 3D AI interviewer that runs live spoken interviews in the browser with Next.js, WebRTC and the OpenAI API.",
+        "Developed 15+ REST endpoints in Node.js and Express.js for the hiring pipeline, from candidate selection to email outreach, deployed to AWS EC2 and Lambda through automated CI/CD.",
         "Moved LLM candidate matching into asynchronous workflows backed by AWS S3 and optimized database queries, keeping searches across 3,000+ candidate profiles under one second.",
       ],
     },
   ] satisfies Entry[] as Entry[],
   projects: [
     {
+      title: "Quakebase",
+      place: "Go, PostgreSQL, Docker, GitHub Actions",
+      href: "https://github.com/PerryAlex-hub/quakebase",
+      points: [
+        "Wrote an open-source CLI that runs a migration on a temporary Postgres under simulated traffic, then reports blocked requests, the locks behind them, damaged data and whether the old app version still works.",
+        "Showed a plain index build on 1.5M rows freezing logins for over 1 second, against under 10 ms when built concurrently.",
+      ],
+    },
+    {
       title: "Qademy",
       place: "Next.js, React Native, Express.js, PostgreSQL, Redis",
       href: "https://www.qademy.app",
       points: [
-        "Co-built a study platform live on web, iOS and Android that turns lecture files into summaries, quizzes and flashcards, with an AI tutor that answers from the student's own material using embeddings and vector search (RAG).",
-        "Engineered live study groups with Socket.IO and Yjs CRDT shared notes, and moved document processing and AI generation onto BullMQ background workers.",
+        "Co-built a study platform live on web, iOS and Android; built its AI tutor's retrieval (RAG) on pgvector with an HNSW index, caching embeddings and results in Redis to avoid repeat AI calls.",
+        "Made the BullMQ document pipeline resumable, so a failed AI job continues from its last finished stage.",
+      ],
+    },
+    {
+      title: "Slipway",
+      place: "TypeScript, Next.js, WebRTC, Node.js, Fastify",
+      href: "https://github.com/PerryAlex-hub/Slipway",
+      points: [
+        "Streams files directly between browsers over encrypted WebRTC data channels, with no upload to a server.",
+        "Resumes interrupted transfers from the exact missing chunk, verifying every chunk against its SHA-256 hash.",
       ],
     },
     {
@@ -64,15 +82,7 @@ export const resume = {
       place: "Next.js, FastAPI, WebSockets, Redis, Docker",
       href: "https://github.com/PerryAlex-hub/Tandem",
       points: [
-        "Built a horizontally scalable shared editor and whiteboard with CRDTs, using Redis pub/sub to sync server instances and PostgreSQL snapshots to restore rooms; submissions run in a sandbox and are graded in nine languages.",
-      ],
-    },
-    {
-      title: "ReFound",
-      place: "Next.js, Java, Spring Boot, PostgreSQL",
-      href: "https://github.com/PerryAlex-hub/ReFound",
-      points: [
-        "Led the build and wrote the backend, which fuzzy-matches lost and found reports in PostgreSQL and alerts likely owners.",
+        "Built a horizontally scalable shared editor and whiteboard on CRDTs: Redis pub/sub syncs rooms across servers, PostgreSQL snapshots restore them, and sandboxed code is graded in nine languages.",
       ],
     },
   ] satisfies Entry[] as Entry[],
@@ -82,15 +92,15 @@ export const resume = {
     "Third of 595 teams, DSN x Bluechip AI Challenge 2026: PulseAgent, an LLM recommendation agent.",
   ],
   skills: [
-    { area: "Languages", items: "TypeScript, JavaScript, Python, Java, SQL" },
+    { area: "Languages", items: "TypeScript, JavaScript, Python, Java, Go, SQL" },
     {
       area: "Frontend",
-      items: "React, Next.js, Nuxt.js, React Native, Expo, HTML, CSS, Tailwind CSS, TanStack Query, Redux",
+      items: "React, Next.js, Vue (Nuxt.js), React Native, Expo, HTML, CSS, Tailwind CSS, TanStack Query, Redux",
     },
     {
       area: "Backend",
       items:
-        "Node.js, Express.js, FastAPI, REST APIs, WebSockets, JWT authentication, Celery, BullMQ, Kafka, RabbitMQ, Prisma",
+        "Node.js, Express.js, FastAPI, Spring Boot, REST APIs, WebSockets, JWT authentication, SQLAlchemy, Prisma, Celery",
     },
     {
       area: "Data and cloud",
@@ -100,7 +110,7 @@ export const resume = {
     {
       area: "AI and testing",
       items:
-        "OpenAI API, LLM agents, RAG, unit testing, integration testing, Pytest, Jest, Playwright, Postman, Git",
+        "OpenAI API, LLM agents, RAG, unit testing, integration testing, performance testing, Pytest, Jest, Playwright, Git",
     },
   ],
   education: {

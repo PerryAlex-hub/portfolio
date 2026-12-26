@@ -37,7 +37,7 @@ function Entry({ title, place, period, href, points }: ResumeEntry) {
 export function ResumeSheet() {
   return (
     <article className="sheet">
-      <header>
+      <header className="sheet-header">
         <h2>{profile.name}</h2>
         <p>
           {resume.title}, {profile.location}
@@ -50,8 +50,8 @@ export function ResumeSheet() {
           ))}
         </p>
       </header>
-      <Section title="Summary">
-        <p>{resume.summary}</p>
+      <Section title="Education">
+        <Entry {...resume.education} />
       </Section>
       <Section title="Experience">
         {resume.experience.map((entry) => (
@@ -79,9 +79,6 @@ export function ResumeSheet() {
             </div>
           ))}
         </dl>
-      </Section>
-      <Section title="Education">
-        <Entry {...resume.education} />
       </Section>
     </article>
   );

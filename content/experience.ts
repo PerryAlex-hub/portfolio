@@ -14,9 +14,9 @@ export const experience: Role[] = [
     summary:
       "Building the software contractors use to win work, run crews and get paid, from the API to the screens.",
     highlights: [
-      "Brought every call, text and email with a client into one place, and made sure none goes missing when a provider drops an event.",
+      "Made outside integrations recover by themselves, so nothing goes missing when a provider drops an event.",
       "Designed how add-ons and AI usage are paid for, so nobody is charged twice or spends more than they have.",
-      "Shipped video-interview hiring, subcontractor bidding and equipment rentals, and built the internal admin dashboard from scratch.",
+      "Own features from the database to the screen, backed by more than 2,200 automated tests.",
     ],
   },
   {
@@ -27,7 +27,7 @@ export const experience: Role[] = [
       "Building the learning platform across web, mobile and backend, from AI study tools to live group study.",
     highlights: [
       "Built the AI tutor, quizzes and summaries that work from a student's own lectures.",
-      "Made group study live, with shared notes two people can edit at once.",
+      "Made lecture processing pick up where it stopped, so a failed AI job never starts over.",
     ],
   },
   {
@@ -37,7 +37,7 @@ export const experience: Role[] = [
     summary:
       "Built the IntelliToggle admin panel and its real-time notifications.",
     highlights: [
-      "Built the panel teams use to switch product features on and off, and made its screens render 25% faster.",
+      "Built the panel teams use to switch product features on and off.",
       "Delivered real-time notifications to more than 1,000 active users.",
     ],
   },
@@ -48,7 +48,7 @@ export const experience: Role[] = [
     summary:
       "Built the 3D AI interviewer and the hiring workflow recruiters use to review and shortlist candidates.",
     highlights: [
-      "Built an interviewer that talks with candidates in the browser and cut manual screening time by 40%.",
+      "Built an interviewer that talks with candidates live in the browser.",
       "Kept search across 3,000+ candidate profiles under a second.",
     ],
   },
