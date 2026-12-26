@@ -1,5 +1,5 @@
 import {
-  siDocker, siExpo, siExpress, siFastapi, siFastify, siFirebase, siGit, siGithub, siGitlab, siGmail, siGooglecloud,
+  siAmazonwebservices, siDocker, siExpo, siExpress, siFastapi, siFastify, siFirebase, siGit, siGithub, siGitlab, siGmail, siGooglecloud,
   siJavascript, siLinkedin, siMongodb, siNextdotjs, siNodedotjs, siNpm, siNuxtdotjs,
   siOpencv, siOpenjdk, siPostgresql, siPostman, siPrisma, siPython, siQt, siReact, siReactquery, siRedis,
   siRedux, siSocketdotio, siSpringboot, siSqlite, siTailwindcss, siThreedotjs, siTypescript, siWebrtc,
@@ -35,6 +35,7 @@ const icons = {
   "Socket.IO": siSocketdotio,
   WebRTC: siWebrtc,
   Docker: siDocker,
+  AWS: siAmazonwebservices,
   "Google Cloud": siGooglecloud,
   "GitLab CI/CD": siGitlab,
   Git: siGit,
