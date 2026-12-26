@@ -14,8 +14,8 @@ export const skills: { area: string; items: Technology[] }[] = [
     items: ["Node.js", "Express.js", "FastAPI", "PostgreSQL", "Prisma", "MongoDB", "Redis", "Firebase"],
   },
   {
-    area: "AI and real time",
-    items: ["OpenAI", "Socket.IO", "WebRTC"],
+    area: "Real time",
+    items: ["Socket.IO", "WebRTC"],
   },
   { area: "Shipping", items: ["Docker", "Google Cloud", "GitLab CI/CD", "Git", "Postman"] },
 ];

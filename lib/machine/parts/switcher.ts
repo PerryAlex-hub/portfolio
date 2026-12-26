@@ -6,7 +6,7 @@ import { block, disc, groupOf, wire } from "../core/shapes";
 import { createCoin } from "./coin";
 import { displayTop } from "./display";
 
-const LANES = ["TypeScript", "OpenAI", "Node.js"] as const;
+const LANES = ["TypeScript", "npm", "Node.js"] as const;
 const CHOICE = 2.4;
 const STEPS = 24;
 const WIRE = { gap: 0.16, radius: 0.026 };

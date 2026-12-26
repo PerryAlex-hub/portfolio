@@ -57,7 +57,7 @@ export const projects: Project[] = [
     summary:
       "Candidates are interviewed by a talking 3D AI interviewer. Recruiters get a clear picture of the person, not just a CV.",
     role: "Full-stack engineer",
-    stack: ["Next.js", "Express.js", "Prisma", "OpenAI", "WebRTC"],
+    stack: ["Next.js", "Express.js", "Prisma", "WebRTC"],
     points: [
       {
         title: "An interview, not a form",
@@ -112,7 +112,7 @@ export const projects: Project[] = [
     summary:
       "Estimates signals such as heart rate from a face scan, explains the results and helps people book a doctor.",
     role: "Scanning service and its connection to the app",
-    stack: ["Next.js", "Node.js", "Express.js", "OpenAI"],
+    stack: ["Next.js", "Node.js", "Express.js"],
     points: [
       {
         title: "A camera instead of a cuff",
@@ -138,7 +138,7 @@ export const projects: Project[] = [
     summary:
       "Record a video or a voice note and get back a structured, readable article that is ready to publish.",
     role: "Designed and built alone",
-    stack: ["Next.js", "Tailwind CSS", "OpenAI", "PostgreSQL"],
+    stack: ["Next.js", "Tailwind CSS", "PostgreSQL"],
     points: [
       {
         title: "Talk first, write later",

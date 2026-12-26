@@ -1,7 +1,7 @@
 import {
   siDocker, siExpo, siExpress, siFastapi, siFastify, siFirebase, siGit, siGithub, siGitlab, siGmail, siGooglecloud,
   siJavascript, siLinkedin, siMongodb, siNextdotjs, siNodedotjs, siNpm, siNuxtdotjs,
-  siOpenai, siOpencv, siOpenjdk, siPostgresql, siPostman, siPrisma, siPython, siQt, siReact, siReactquery, siRedis,
+  siOpencv, siOpenjdk, siPostgresql, siPostman, siPrisma, siPython, siQt, siReact, siReactquery, siRedis,
   siRedux, siSocketdotio, siSpringboot, siSqlite, siTailwindcss, siThreedotjs, siTypescript, siWebrtc,
 } from "simple-icons";
 
@@ -32,7 +32,6 @@ const icons = {
   MongoDB: siMongodb,
   Redis: siRedis,
   Firebase: siFirebase,
-  OpenAI: siOpenai,
   "Socket.IO": siSocketdotio,
   WebRTC: siWebrtc,
   Docker: siDocker,
