@@ -1,0 +1,170 @@
+@property --progress {
+  syntax: "<integer>";
+  inherits: true;
+  initial-value: 4;
+}
+
+html {
+  transition: --progress 0.3s ease-out;
+}
+
+@property --warmup {
+  syntax: "<integer>";
+  inherits: true;
+  initial-value: 0;
+}
+
+@keyframes warm {
+  to {
+    --warmup: 28;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(26px);
+  }
+}
+
+@keyframes lift {
+  from {
+    transform: none;
+  }
+
+  to {
+    transform: translateY(-101%);
+    visibility: hidden;
+  }
+}
+
+@keyframes raise {
+  from {
+    transform: none;
+  }
+
+  to {
+    transform: translateY(-101%);
+    visibility: hidden;
+  }
+}
+
+@keyframes close {
+  from {
+    transform: translateY(101%);
+  }
+
+  to {
+    transform: none;
+  }
+}
+
+@keyframes draw {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+.curtain {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  background: #151517;
+  color: #dcb876;
+  --shown: max(var(--progress), var(--warmup));
+  counter-reset: progress var(--shown);
+  animation:
+    warm 1.2s ease-out both,
+    lift 0.7s 6s cubic-bezier(0.76, 0, 0.24, 1) both;
+}
+
+[data-loaded] .curtain {
+  pointer-events: none;
+  animation: raise 0.7s cubic-bezier(0.76, 0, 0.24, 1) both;
+}
+
+[data-loaded][data-curtain="closing"] .curtain {
+  pointer-events: auto;
+  animation: close 0.44s cubic-bezier(0.65, 0, 0.35, 1) both;
+}
+
+.curtain-logo {
+  width: clamp(130px, 15vw, 210px);
+  overflow: visible;
+  fill: currentColor;
+  fill-opacity: clamp(0, (var(--shown) - 70) / 30, 1);
+  stroke: currentColor;
+  stroke-width: 1.1;
+  stroke-dasharray: 1;
+  stroke-dashoffset: calc(1 - var(--shown) / 100);
+}
+
+.curtain-line {
+  width: clamp(170px, 19vw, 270px);
+  height: 2px;
+  margin-top: 34px;
+  background: linear-gradient(currentColor, currentColor) 0 0 / calc(var(--shown) * 1%) 100% no-repeat
+    rgb(220 184 118 / 0.18);
+}
+
+.curtain-count {
+  margin-top: 14px;
+  color: #f1ebdf;
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+}
+
+.curtain-count::before {
+  content: counter(progress) "%";
+}
+
+[data-loaded] .curtain-count {
+  visibility: hidden;
+}
+
+[data-curtain="closing"] .curtain-line {
+  animation: draw 0.4s 0.06s cubic-bezier(0.65, 0, 0.35, 1) both;
+  transform-origin: left;
+}
+
+[data-reveal] {
+  transition:
+    opacity 0.8s ease,
+    transform 1s var(--ease);
+  transition-delay: calc(var(--order, 0) * 70ms);
+}
+
+[data-reveal="waiting"] {
+  opacity: 0;
+  transform: translateY(26px);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-loaded] :is(.opening-copy > *, .page-name > :not(h1), .project-opening .project-copy > *) {
+    animation: rise 1s 0.3s var(--ease) both;
+  }
+
+  [data-loaded] :is(.opening-copy > :nth-child(2), .page-name > :nth-child(3), .project-opening .project-copy > :nth-child(n + 3)) {
+    animation-delay: 0.42s;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .curtain {
+    display: none;
+  }
+
+  *,
+  ::before,
+  ::after {
+    transition-duration: 0.01ms !important;
+  }
+}

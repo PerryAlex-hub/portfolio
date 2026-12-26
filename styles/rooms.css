@@ -1,0 +1,194 @@
+.block {
+  padding: clamp(90px, 9vw, 160px) var(--gutter);
+}
+
+.block + .block {
+  padding-top: 0;
+}
+
+.section-title {
+  font-size: clamp(42px, 5vw, 92px);
+}
+
+.kicker {
+  color: var(--accent);
+  font-weight: 540;
+}
+
+.big-link {
+  display: block;
+  width: fit-content;
+  padding-bottom: 0.08em;
+  background: linear-gradient(var(--accent), var(--accent)) 0 100% / 100% 2px no-repeat;
+  font-size: clamp(34px, 4.2vw, 78px);
+  font-stretch: 88%;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 1.1;
+  transition: background-size 0.6s var(--ease);
+}
+
+.big-link:hover {
+  background-size: 0 2px;
+}
+
+.opening {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: 100svh;
+  padding: 120px var(--gutter) clamp(70px, 11svh, 110px);
+}
+
+.opening-name {
+  height: min(15.4vw, 40svh);
+}
+
+.opening-copy {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 24px clamp(32px, 6vw, 110px);
+  align-items: end;
+  margin-top: clamp(28px, 5svh, 56px);
+}
+
+.opening h1 {
+  font-size: clamp(42px, 4.6vw, 112px);
+}
+
+.opening h1 span {
+  display: block;
+}
+
+.page-name {
+  padding: clamp(230px, 19vw, 300px) var(--gutter) 0;
+}
+
+.page-name h1 {
+  height: clamp(64px, 12vw, 210px);
+  color: transparent;
+}
+
+.page-name p {
+  max-width: 40em;
+  margin-top: 48px;
+  font-size: 1.25em;
+  font-weight: 480;
+}
+
+.page-name nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: start;
+  gap: 12px 28px;
+  margin-top: 20px;
+}
+
+.page-name + .block {
+  padding-top: clamp(70px, 6vw, 110px);
+}
+
+.contact {
+  padding: 150px var(--gutter) 34px;
+}
+
+.contact-bell {
+  width: clamp(170px, 24vw, 380px);
+  aspect-ratio: 1;
+  margin: 0 auto 60px;
+}
+
+.contact h2 {
+  font-size: clamp(44px, 6vw, 112px);
+  text-align: center;
+}
+
+.contact-email {
+  display: block;
+  width: fit-content;
+  margin: 26px auto 0;
+  color: var(--accent);
+  font-size: clamp(22px, 2.6vw, 46px);
+  font-weight: 500;
+  letter-spacing: -0.015em;
+}
+
+.contact-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 32px;
+  margin-top: clamp(70px, 9vw, 150px);
+  font-weight: 500;
+}
+
+.contact-links span {
+  margin-right: auto;
+}
+
+.contact a:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 6px;
+}
+
+@media (min-width: 900px) {
+  .opening-copy {
+    padding-right: 6vw;
+  }
+
+  .page-name:has(nav) {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    column-gap: 48px;
+  }
+
+  .page-name:has(nav) h1 {
+    grid-row: span 2;
+  }
+
+  .page-name:has(nav) p {
+    align-self: end;
+    margin: 0;
+  }
+}
+
+@media (max-width: 899px) {
+  .opening {
+    justify-content: center;
+    padding-block: 170px 64px;
+  }
+
+  .opening-name {
+    height: 18vw;
+  }
+
+  .opening h1 {
+    font-size: clamp(28px, 9.6vw, 76px);
+  }
+
+  .opening-copy {
+    grid-template-columns: 1fr;
+    padding-right: 24px;
+  }
+
+  .page-name {
+    padding-top: 190px;
+  }
+
+  .contact-links span {
+    width: 100%;
+  }
+}
+
+[data-machine="failed"] .opening-name::before {
+  font-size: 15vw;
+  font-stretch: 84%;
+  font-weight: 640;
+  line-height: 0.95;
+  content: attr(data-name);
+}
+
+[data-machine="failed"] .page-name h1 {
+  color: inherit;
+  font-size: clamp(64px, 12vw, 210px);
+}

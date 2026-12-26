@@ -1,36 +1,37 @@
-import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
+import type { Metadata, Viewport } from "next";
+import { Archivo } from "next/font/google";
+import { Contact } from "@/components/layout/Contact";
+import { Navbar } from "@/components/layout/Navbar";
+import { Machine } from "@/components/machine/Machine";
+import { Curtain } from "@/components/motion/Curtain";
+import { Reveals } from "@/components/motion/Reveals";
+import { profile } from "@/content/profile";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const sans = Archivo({
+  variable: "--font-text",
   subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
+  axes: ["wdth"],
 });
 
 export const metadata: Metadata = {
-  title: "Nwokedi Ifechukwu - Portfolio",
-  description:
-    "Full Stack Engineer building scalable web applications, AI powered systems, and high performance user interfaces",
+  title: { default: profile.name, template: `%s | ${profile.name}` },
+  description: "Full-stack engineer who designs, builds and launches products for web, mobile and desktop.",
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export const viewport: Viewport = { themeColor: "#151517" };
+
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html
-      lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
-    >
-      <body className="min-h-full flex flex-col">
+    <html lang="en" className={sans.variable} data-scroll-behavior="smooth">
+      <body>
+        <Machine />
+        <Navbar />
         <main>{children}</main>
+        <Contact />
+        <Curtain />
+        <Reveals />
         <Analytics />
       </body>
     </html>
