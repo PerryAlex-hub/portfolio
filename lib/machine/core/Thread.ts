@@ -1,6 +1,6 @@
 import { CatmullRomCurve3, Vector3 } from "three";
 
-const SAMPLES_PER_UNIT = 9;
+const SAMPLES_PER_UNIT = 20;
 const PACE = 2.6;
 const LONG_AGO = 1000;
 const TOUCH_WINDOW = 14;

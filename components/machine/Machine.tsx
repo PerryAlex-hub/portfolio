@@ -45,13 +45,17 @@ export function Machine() {
     const { signal } = controller;
     let size = "";
 
+    const refit = () => {
+      machine.prepare().then(() => !signal.aborted && fit(), () => {});
+    };
+
     const fit = () => {
       const next = [document.documentElement.clientWidth, canvas.clientHeight, document.body.scrollHeight].join();
       if (next === size) return;
       machine.build(size !== "" || scrollY > innerHeight);
       size = next;
     };
-    const sizing = new ResizeObserver(fit);
+    const sizing = new ResizeObserver(refit);
     const toggle = () => (document.hidden ? machine.stop() : machine.start());
 
     machine

@@ -12,8 +12,8 @@ export function ProjectScreen({ project: { slug, name, screen }, part }: Project
         <Image
           src={screen.src}
           alt={`${name} on screen`}
-          width={1280}
-          height={800}
+          width={2400}
+          height={1518}
         />
       )}
     </div>

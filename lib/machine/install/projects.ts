@@ -5,7 +5,7 @@ import { createAperture } from "../parts/aperture";
 import { createBooks } from "../parts/books";
 import { createCabinet } from "../parts/cabinet";
 import { createColumns } from "../parts/columns";
-import { createDisplay, createShelf, DISPLAY, displayTop } from "../parts/display";
+import { createDisplay, createShelf, DISPLAY, displayScale, displayTop } from "../parts/display";
 import { createEscapement } from "../parts/escapement";
 import { createGauge } from "../parts/gauge";
 import { createHotline } from "../parts/hotline";
@@ -45,7 +45,7 @@ function defaultPath({ slot, scale }: Station, level: number): Point[] {
 
 export const installProjects: Installer = ({ thread, font, media, edge, portrait }, fixtures) =>
   fixtures.flatMap((slot, index) => {
-    const scale = Math.min(slot.width / 6, slot.height / 6.1);
+    const scale = displayScale(slot);
     const station = { thread, slot, scale, font };
     const top = slot.y + slot.height / 2;
     const under = slot.y + (DISPLAY.center - DISPLAY.height / 2 - 0.36) * scale;

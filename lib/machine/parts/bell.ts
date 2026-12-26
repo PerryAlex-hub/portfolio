@@ -7,12 +7,12 @@ import type { Thread } from "../core/Thread";
 import type { Slot } from "../core/units";
 
 const PROFILE = [
-  [0.02, 1.0], [0.26, 0.98], [0.44, 0.88], [0.53, 0.7], [0.565, 0.6], [0.59, 0.585], [0.575, 0.565], [0.6, 0.3], [0.64, 0.08], [0.67, 0.06], [0.655, 0.03], [0.74, -0.24], [0.95, -0.54], [1.02, -0.62], [1.03, -0.7], [0.94, -0.72], [0.86, -0.6],
+  [0.02, 1.0], [0.26, 0.98], [0.44, 0.88], [0.53, 0.7], [0.56, 0.62], [0.6, 0.59], [0.572, 0.55], [0.6, 0.3], [0.635, 0.1], [0.682, 0.06], [0.655, 0.01], [0.74, -0.24], [0.95, -0.54], [1.02, -0.62], [1.03, -0.7], [0.94, -0.72], [0.86, -0.6],
 ];
 
 function createDome(size: number) {
-  const outline = new SplineCurve(PROFILE.map(([x, y]) => new Vector2(x * size, y * size))).getPoints(110).reverse();
-  return solid(new LatheGeometry(outline, 88), finish("gold"));
+  const outline = new SplineCurve(PROFILE.map(([x, y]) => new Vector2(x * size, y * size))).getPoints(200).reverse();
+  return solid(new LatheGeometry(outline, 120), finish("gold"));
 }
 
 export function createBell(thread: Thread, slot: Slot, edge: number): Part {

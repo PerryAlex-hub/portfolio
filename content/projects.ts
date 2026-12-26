@@ -2,7 +2,7 @@ import type { WallColor } from "@/lib/machine/core/palette";
 import type { Technology } from "./technologies";
 
 export type ScreenMedia =
-  | { kind: "page"; src: string }
+  | { kind: "page"; src: string; closeUp: string }
   | { kind: "code"; code: string; accent: string };
 
 export type ProjectGroup = "products" | "web" | "hackathons" | "tools";
@@ -47,7 +47,7 @@ export const projects: Project[] = [
       },
     ],
     links: [{ label: "Visit Qademy", href: "https://www.qademy.app/" }],
-    screen: { kind: "page", src: "/media/qademy.webp" },
+    screen: { kind: "page", src: "/media/qademy.webp", closeUp: "/media/close/qademy.webp" },
   },
   {
     slug: "evexai",
@@ -73,7 +73,7 @@ export const projects: Project[] = [
       },
     ],
     links: [{ label: "Visit EvexAI", href: "https://recruiter.evexai.ink/" }],
-    screen: { kind: "page", src: "/media/evexai.webp" },
+    screen: { kind: "page", src: "/media/evexai.webp", closeUp: "/media/close/evexai.webp" },
   },
   {
     slug: "tandem",
@@ -102,7 +102,7 @@ export const projects: Project[] = [
       { label: "Open Tandem", href: "https://tandem-iota-peach.vercel.app/" },
       { label: "See the code", href: "https://github.com/PerryAlex-hub/Tandem" },
     ],
-    screen: { kind: "page", src: "/media/tandem.webp" },
+    screen: { kind: "page", src: "/media/tandem.webp", closeUp: "/media/close/tandem.webp" },
   },
   {
     slug: "vitalscan",
@@ -128,7 +128,7 @@ export const projects: Project[] = [
       },
     ],
     links: [{ label: "Open VitalScan", href: "https://cavista-unik.vercel.app/auth/login" }],
-    screen: { kind: "page", src: "/media/vitalscan.webp" },
+    screen: { kind: "page", src: "/media/vitalscan.webp", closeUp: "/media/close/vitalscan.webp" },
   },
   {
     slug: "speak2page",
@@ -150,7 +150,7 @@ export const projects: Project[] = [
       },
     ],
     links: [{ label: "Visit Speak2Page", href: "https://www.speak2page.app/" }],
-    screen: { kind: "page", src: "/media/speak2page.webp" },
+    screen: { kind: "page", src: "/media/speak2page.webp", closeUp: "/media/close/speak2page.webp" },
   },
   {
     slug: "lagos-command-centre",
@@ -179,7 +179,7 @@ export const projects: Project[] = [
       { label: "Visit the website", href: "https://lsccc.vercel.app/" },
       { label: "See the code", href: "https://github.com/PerryAlex-hub/lsccc-web" },
     ],
-    screen: { kind: "page", src: "/media/lagos-command-centre.webp" },
+    screen: { kind: "page", src: "/media/lagos-command-centre.webp", closeUp: "/media/close/lagos-command-centre.webp" },
   },
   {
     slug: "lsccc-inventory",
@@ -208,7 +208,7 @@ export const projects: Project[] = [
       { label: "Open the app", href: "https://lsccc-inventory.vercel.app/" },
       { label: "See the code", href: "https://github.com/PerryAlex-hub/lsccc-inventory" },
     ],
-    screen: { kind: "page", src: "/media/lsccc-inventory.webp" },
+    screen: { kind: "page", src: "/media/lsccc-inventory.webp", closeUp: "/media/close/lsccc-inventory.webp" },
   },
   {
     slug: "canpart",
@@ -230,7 +230,7 @@ export const projects: Project[] = [
       },
     ],
     links: [{ label: "Visit CANPART", href: "https://canpart-portfolio.vercel.app/" }],
-    screen: { kind: "page", src: "/media/canpart.webp" },
+    screen: { kind: "page", src: "/media/canpart.webp", closeUp: "/media/close/canpart.webp" },
   },
   {
     slug: "pulseagent",
@@ -252,7 +252,7 @@ export const projects: Project[] = [
       },
     ],
     links: [{ label: "See the code", href: "https://github.com/Inference-ng/pulseagent_ai" }],
-    screen: { kind: "page", src: "/media/pulseagent.webp" },
+    screen: { kind: "page", src: "/media/pulseagent.webp", closeUp: "/media/close/pulseagent.webp" },
   },
   {
     slug: "refound",
@@ -274,7 +274,7 @@ export const projects: Project[] = [
       },
     ],
     links: [{ label: "See the code", href: "https://github.com/PerryAlex-hub/ReFound" }],
-    screen: { kind: "page", src: "/media/refound.webp" },
+    screen: { kind: "page", src: "/media/refound.webp", closeUp: "/media/close/refound.webp" },
   },
   {
     slug: "sniply",
@@ -300,7 +300,7 @@ export const projects: Project[] = [
       },
     ],
     links: [{ label: "See the code", href: "https://github.com/PerryAlex-hub/Sniply" }],
-    screen: { kind: "page", src: "/media/sniply.webp" },
+    screen: { kind: "page", src: "/media/sniply.webp", closeUp: "/media/close/sniply.webp" },
   },
   {
     slug: "slipway",
@@ -329,7 +329,7 @@ export const projects: Project[] = [
       { label: "Open Slipway", href: "https://slipway-beta.vercel.app/" },
       { label: "See the code", href: "https://github.com/PerryAlex-hub/Slipway" },
     ],
-    screen: { kind: "page", src: "/media/slipway.webp" },
+    screen: { kind: "page", src: "/media/slipway.webp", closeUp: "/media/close/slipway.webp" },
   },
   {
     slug: "llmix",

@@ -17,7 +17,7 @@ const PLATE = { width: 0.44, height: 0.3 };
 
 function createHandle(size: number, side: number, metal: Finish) {
   const curve = new CatmullRomCurve3(HANDLE.map(([x, y]) => new Vector3(side * x * size, y * size, 0)));
-  return solid(new TubeGeometry(curve, 28, size * 0.034, 10), finish(metal));
+  return solid(new TubeGeometry(curve, 48, size * 0.034, 14), finish(metal));
 }
 
 function createNumber(font: Font, place: string, size: number) {
@@ -30,8 +30,8 @@ function createNumber(font: Font, place: string, size: number) {
 
 function createTrophy(font: Font, place: string, size: number) {
   const metal: Finish = place === "1" ? "gold" : "steel";
-  const outline = new SplineCurve(CUP.map(([x, y]) => new Vector2(x * size, y * size))).getPoints(80);
-  const cup = solid(new LatheGeometry(outline, 64), finish(metal));
+  const outline = new SplineCurve(CUP.map(([x, y]) => new Vector2(x * size, y * size))).getPoints(120);
+  const cup = solid(new LatheGeometry(outline, 96), finish(metal));
   const upper = fuse(cup, createHandle(size, -1, metal), createHandle(size, 1, metal));
   upper.position.y = PLINTH.height * size;
 

@@ -27,7 +27,7 @@ const NEAR_ENOUGH = 0.002;
 
 export async function createMachine(canvas: HTMLCanvasElement, still: boolean) {
   const touch = matchMedia("(pointer: coarse)").matches;
-  const renderer = new WebGLRenderer({ canvas, antialias: devicePixelRatio < 2 });
+  const renderer = new WebGLRenderer({ canvas, antialias: true, powerPreference: "high-performance" });
   renderer.toneMapping = NeutralToneMapping;
   renderer.toneMappingExposure = 1.02;
   renderer.shadowMap.enabled = true;
@@ -39,11 +39,11 @@ export async function createMachine(canvas: HTMLCanvasElement, still: boolean) {
   scene.environment = createStudio(renderer);
   scene.environmentIntensity = 0.8;
   const camera = new PerspectiveCamera(FIELD_OF_VIEW, 1, 1, 80);
-  const sun = createSun(touch ? 1024 : 2048);
+  const sun = createSun(2048);
   scene.add(sun.rig);
 
   const font = await new FontLoader().loadAsync("/fonts/letters.json");
-  const library = createMediaLibrary(renderer, touch);
+  const library = createMediaLibrary(renderer);
 
   const pointer = { x: 0, y: 0 };
   const lean = { x: 0, y: 0 };
@@ -148,7 +148,7 @@ export async function createMachine(canvas: HTMLCanvasElement, still: boolean) {
       pointer.y = 1 - (clientY / innerHeight) * 2;
       wake();
     },
-    async prepare(onStep: (share: number) => void) {
+    async prepare(onStep?: (share: number) => void) {
       const { rooms } = measurePage();
       const surfaces = rooms.map(({ color }) => loadSurface(color));
       await Promise.all([library.load(rooms.flatMap(({ fixtures }) => fixtures), onStep), ...surfaces]);

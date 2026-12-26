@@ -4,11 +4,16 @@ import { smooth } from "../core/motion";
 import type { Part, Station } from "../core/part";
 import { block, disc, fuse, sheet } from "../core/shapes";
 import type { Mark, Thread } from "../core/Thread";
+import type { Slot } from "../core/units";
 
 export const DISPLAY = { width: 5.1, height: 3.3, depth: 0.24, center: -1.05, bezel: 0.1 };
 const SHELF = { height: 0.11, depth: 1.25, overhang: 0.24, gap: 0.06 };
 const ASLEEP = 0.45;
 const WAKE = 0.9;
+
+export function displayScale({ width, height }: Pick<Slot, "width" | "height">) {
+  return Math.min(width / 6, height / 6.1);
+}
 
 export function displayTop({ slot, scale }: Station) {
   return slot.y + (DISPLAY.center + DISPLAY.height / 2 + SHELF.gap + SHELF.height) * scale;
@@ -33,8 +38,8 @@ function drawSheen() {
   const context = canvas.getContext("2d");
   if (context) {
     const gradient = context.createLinearGradient(0, 0, 200, 170);
-    gradient.addColorStop(0, "rgba(255, 255, 255, 0.16)");
-    gradient.addColorStop(0.42, "rgba(255, 255, 255, 0.05)");
+    gradient.addColorStop(0, "rgba(255, 255, 255, 0.07)");
+    gradient.addColorStop(0.42, "rgba(255, 255, 255, 0.02)");
     gradient.addColorStop(0.425, "rgba(255, 255, 255, 0)");
     context.fillStyle = gradient;
     context.fillRect(0, 0, 256, 160);

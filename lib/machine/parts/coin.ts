@@ -4,7 +4,7 @@ import { finish } from "../core/finish";
 import { tones } from "../core/palette";
 import { disc, fuse, sheet, solid } from "../core/shapes";
 
-const SIZE = 192;
+const SIZE = 320;
 const faces = new Map<Technology, Texture>();
 
 function iconFace(name: Technology) {

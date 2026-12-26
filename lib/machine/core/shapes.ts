@@ -46,7 +46,7 @@ export function extrude(shape: Shape | Shape[], depth: number, bevel: number) {
     bevelThickness: bevel,
     bevelOffset: -bevel,
     bevelSegments: 3,
-    curveSegments: 12,
+    curveSegments: 20,
   }).translate(0, 0, bevel);
 }
 
@@ -82,7 +82,7 @@ export function disc(radius: number, depth: number, material: Material, segments
 
 export function wire(points: Vector3[], radius: number, material: Material) {
   const curve = new CatmullRomCurve3(points);
-  return solid(new TubeGeometry(curve, Math.max(points.length * 2, 8), radius, 10), material);
+  return solid(new TubeGeometry(curve, Math.max(points.length * 2, 8), radius, 14), material);
 }
 
 export function groupOf(...children: Object3D[]) {

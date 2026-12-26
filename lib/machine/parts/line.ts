@@ -4,7 +4,7 @@ import type { Part } from "../core/part";
 import { solid } from "../core/shapes";
 import type { Thread } from "../core/Thread";
 
-const SIDES = 10;
+const SIDES = 14;
 const INDICES_PER_SAMPLE = SIDES * 6;
 const FORWARD = new Vector3(0, 0, 1);
 const GLOW = { color: "#ffd08a", power: 4.4, reach: 4.6, height: 0.7 };
