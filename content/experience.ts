@@ -35,9 +35,9 @@ export const experience: Role[] = [
     role: "Software engineer intern",
     period: "Jan 2026 – Mar 2026",
     summary:
-      "Built the IntelliToggle admin panel and its real-time notifications.",
+      "Worked on the core of IntelliToggle, a feature-flag platform, and its real-time notifications.",
     highlights: [
-      "Built the panel teams use to switch product features on and off.",
+      "Built the flag system teams use to release a feature to the right people, a few at a time, and turn it off without a new deploy.",
       "Delivered real-time notifications to more than 1,000 active users.",
     ],
   },

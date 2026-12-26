@@ -33,8 +33,8 @@ export const resume = {
       place: "VenturSeed",
       period: "Jan 2026 – Mar 2026",
       points: [
-        "Created 15+ reusable Nuxt.js modules for the admin panel of IntelliToggle, a feature-flag platform.",
-        "Engineered real-time push notifications for 1,000+ active users with Python, Firebase Admin SDK and Cloud Messaging.",
+        "Engineered core features of IntelliToggle's feature-flag system in Nuxt.js: targeting rules, percentage rollouts and environment settings that let teams release or roll back features without redeploying.",
+        "Built a real-time notification pipeline for 1,000+ active users with Python, Firebase Cloud Messaging and Google Cloud.",
       ],
     },
     {
@@ -94,7 +94,7 @@ export const resume = {
     { area: "Languages", items: "TypeScript, JavaScript, Python, Java, Go, SQL" },
     {
       area: "Frontend",
-      items: "React, Next.js, Vue (Nuxt.js), React Native, Expo, HTML, CSS, Tailwind CSS, TanStack Query, Redux",
+      items: "React, Next.js, Vue (Nuxt.js), React Native, Expo, Tailwind CSS, TanStack Query, Redux",
     },
     {
       area: "Backend",
