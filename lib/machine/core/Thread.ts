@@ -1,6 +1,6 @@
 import { CatmullRomCurve3, Vector3 } from "three";
 
-const SAMPLES_PER_UNIT = 20;
+const SAMPLES_PER_UNIT = 16;
 const PACE = 2.6;
 const LONG_AGO = 1000;
 const TOUCH_WINDOW = 14;
@@ -9,11 +9,23 @@ export type Point = [x: number, y: number, z?: number];
 export type Mark = number;
 type Touch = { x: number; y: number; after: number; sample: number; time: number | null };
 
+function countAbove(falling: number[], line: number) {
+  let low = 0;
+  let high = falling.length;
+  while (low < high) {
+    const middle = (low + high) >> 1;
+    if (falling[middle] >= line) low = middle + 1;
+    else high = middle;
+  }
+  return low;
+}
+
 export class Thread {
   readonly path: Vector3[] = [];
   private readonly stops: Vector3[] = [];
   private readonly touches: Touch[] = [];
   private readonly lowest: number[] = [];
+  private readonly highest: number[] = [];
   private now = 0;
   progress = 0;
 
@@ -58,6 +70,9 @@ export class Thread {
     this.path.forEach(({ y }, index) => {
       this.lowest.push(Math.min(y, this.lowest[index - 1] ?? y));
     });
+    for (let index = this.path.length - 1; index >= 0; index -= 1) {
+      this.highest[index] = Math.max(this.path[index].y, this.highest[index + 1] ?? -Infinity);
+    }
     this.touches.forEach((touch) => {
       const from = starts[touch.after] ?? 0;
       const until = starts[touch.after + TOUCH_WINDOW] ?? this.path.length;
@@ -73,14 +88,11 @@ export class Thread {
   }
 
   reaches(line: number) {
-    let low = 0;
-    let high = this.lowest.length;
-    while (low < high) {
-      const middle = (low + high) >> 1;
-      if (this.lowest[middle] >= line) low = middle + 1;
-      else high = middle;
-    }
-    return Math.max(low - 1, 0);
+    return Math.max(countAbove(this.lowest, line) - 1, 0);
+  }
+
+  between(top: number, bottom: number) {
+    return { from: this.reaches(top), until: Math.min(countAbove(this.highest, bottom), this.path.length - 1) };
   }
 
   crosses(center: number, height: number) {

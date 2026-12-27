@@ -1,7 +1,7 @@
 import { Box3, Group } from "three";
 import type { assemble } from "./assemble";
 import { settle } from "./core/motion";
-import type { Part } from "./core/part";
+import type { Part, View } from "./core/part";
 
 const RECESS = 1.7;
 const EMERGE = 1.1;
@@ -10,7 +10,6 @@ const REST = 4;
 const TIP_LINE = 0.24;
 
 type Actor = Part & { holder: Group; top: number; bottom: number; entrance: number | null };
-export type View = { travel: number; center: number; height: number; reach: number; ended: boolean };
 
 function cast(part: Part): Actor {
   const holder = new Group();
@@ -37,6 +36,7 @@ export function createStage({ thread, parts, line }: ReturnType<typeof assemble>
 
   return {
     group,
+    unveil: () => actors.forEach(({ holder }) => (holder.visible = true)),
     resume: (view: View) => thread.skipTo(target(view)),
     update(view: View, step: number) {
       now += step;
@@ -49,10 +49,10 @@ export function createStage({ thread, parts, line }: ReturnType<typeof assemble>
         actor.holder.visible = visible;
         if (!visible) return;
         if (enter(actor, entering)) entering += 1;
-        actor.update?.(view.travel, life);
+        actor.update?.(view.travel, life, view);
         lively ||= Boolean(actor.lively);
       });
-      line.update?.(view.travel, life);
+      line.update?.(view.travel, life, view);
       const busy = drawing || entering > 0 || !thread.settled(REST);
       return { busy, lively: !still && (lively || thread.crosses(view.center, view.height)) };
     },

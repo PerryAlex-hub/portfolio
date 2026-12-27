@@ -75,24 +75,46 @@ export function createStudio(renderer: WebGLRenderer) {
   return texture;
 }
 
-export function createSun(resolution: number) {
+const SUN = { x: -5, y: 8, z: 12 };
+const SHADOW = { margin: 1.4, depth: 1.5, density: 110, sharpest: 2048 };
+
+function shadowReach(width: number, height: number) {
+  const across = Math.hypot(SUN.x, SUN.z);
+  const length = Math.hypot(SUN.x, SUN.y, SUN.z);
+  return {
+    x: ((width / 2) * SUN.z - SHADOW.depth * SUN.x) / across,
+    y: ((width / 2) * Math.abs(SUN.x * SUN.y) + (height / 2 + SHADOW.margin) * across ** 2 + SHADOW.depth * SUN.y * SUN.z) / (across * length),
+  };
+}
+
+export function createSun() {
   const rig = new Group();
   const sun = new DirectionalLight("#fffaf2", 2.1);
-  sun.position.set(-5, 8, 12);
+  sun.position.set(SUN.x, SUN.y, SUN.z);
   sun.castShadow = true;
-  sun.shadow.mapSize.set(resolution, resolution);
-  sun.shadow.radius = 7;
   sun.shadow.intensity = 0.72;
   sun.shadow.bias = -0.0004;
   sun.shadow.normalBias = 0.02;
   rig.add(sun, sun.target, new HemisphereLight("#ffffff", "#9b9893", 0.7));
+  let texel = 1;
+
   return {
     rig,
     cover(width: number, height: number) {
-      const frame = sun.shadow.camera;
-      const reach = Math.max(width, height) / 2 + 1.5;
-      Object.assign(frame, { left: -reach, right: reach, top: reach, bottom: -reach, near: 1, far: 40 });
-      frame.updateProjectionMatrix();
+      const { shadow } = sun;
+      const reach = shadowReach(width, height);
+      const pixels = (length: number) => Math.min(Math.round(length * 2 * SHADOW.density), SHADOW.sharpest);
+      Object.assign(shadow.camera, { left: -reach.x, right: reach.x, top: reach.y, bottom: -reach.y, near: 1, far: 40 });
+      shadow.camera.updateProjectionMatrix();
+      shadow.mapSize.set(pixels(reach.x), pixels(reach.y));
+      texel = ((reach.y * 2) / shadow.mapSize.y) * (Math.hypot(SUN.x, SUN.y, SUN.z) / Math.hypot(SUN.x, SUN.z));
+      shadow.map?.dispose();
+      shadow.map = null;
+    },
+    follow(center: number) {
+      if (Math.abs(center - rig.position.y) < SHADOW.margin * 0.8) return false;
+      rig.position.y = Math.round(center / texel) * texel;
+      return true;
     },
   };
 }

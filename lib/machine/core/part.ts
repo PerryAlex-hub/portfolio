@@ -4,10 +4,12 @@ import type { Finish } from "./finish";
 import type { Point, Thread } from "./Thread";
 import type { Fixture, Slot } from "./units";
 
+export type View = { travel: number; center: number; height: number; reach: number; ended: boolean };
+
 export type Part = {
   group: Group;
   lively?: boolean;
-  update?: (travel: number, time: number) => void;
+  update?: (travel: number, time: number, view: View) => void;
 };
 
 export type Contraption = Part & { path?: Point[] };

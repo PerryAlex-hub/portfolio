@@ -4,7 +4,7 @@ import type { Part } from "../core/part";
 import { solid } from "../core/shapes";
 import type { Thread } from "../core/Thread";
 
-const SIDES = 14;
+const SIDES = 10;
 const INDICES_PER_SAMPLE = SIDES * 6;
 const FORWARD = new Vector3(0, 0, 1);
 const GLOW = { color: "#ffd08a", power: 4.4, reach: 4.6, height: 0.7 };
@@ -81,11 +81,12 @@ export function createLine(thread: Thread, darknessAt: (y: number) => number): P
 
   return {
     group,
-    update(_travel, time) {
+    update(_travel, time, { center, reach }) {
       clock.value = time;
       const sample = Math.floor(thread.progress);
       const { path } = thread;
-      tube.geometry.setDrawRange(0, sample * INDICES_PER_SAMPLE);
+      const { from, until } = thread.between(center + reach, center - reach);
+      tube.geometry.setDrawRange(from * INDICES_PER_SAMPLE, Math.max(Math.min(sample, until) - from, 0) * INDICES_PER_SAMPLE);
       tip.position.lerpVectors(path[sample], path[Math.min(sample + 1, path.length - 1)], thread.progress - sample);
       light.intensity += (GLOW.power * darknessAt(tip.position.y) - light.intensity) * 0.12;
       light.position.copy(tip.position).setZ(tip.position.z + GLOW.height);

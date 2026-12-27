@@ -45,8 +45,8 @@ export function extrude(shape: Shape | Shape[], depth: number, bevel: number) {
     bevelSize: bevel,
     bevelThickness: bevel,
     bevelOffset: -bevel,
-    bevelSegments: 3,
-    curveSegments: 20,
+    bevelSegments: 2,
+    curveSegments: 14,
   }).translate(0, 0, bevel);
 }
 
@@ -91,14 +91,18 @@ export function groupOf(...children: Object3D[]) {
   return group;
 }
 
+function indexed(geometry: BufferGeometry) {
+  if (!geometry.index) geometry.setIndex(Array.from({ length: geometry.getAttribute("position").count }, (_, index) => index));
+  return geometry;
+}
+
 export function fuse(...children: Object3D[]) {
   const source = groupOf(...children);
   source.updateMatrixWorld(true);
   const batches = new Map<Material, BufferGeometry[]>();
   source.traverse((object) => {
     if (!(object instanceof Mesh)) return;
-    const loose = object.geometry.index ? object.geometry.toNonIndexed() : object.geometry;
-    const placed = loose.applyMatrix4(object.matrixWorld);
+    const placed = indexed(object.geometry).applyMatrix4(object.matrixWorld);
     batches.set(object.material, [...(batches.get(object.material) ?? []), placed]);
   });
   return groupOf(...[...batches].map(([material, geometries]) => solid(mergeGeometries(geometries), material)));
