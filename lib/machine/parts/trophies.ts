@@ -54,12 +54,26 @@ function createTrophy(font: Font, place: string, size: number) {
   return { trophy: new Group().add(upper, base), upper };
 }
 
+function comeAround(thread: Thread, { x, y, height }: Slot, edge: number) {
+  if (Math.abs(thread.x - x) < height) return;
+  const side = Math.sign(thread.x);
+  const above = y + height * 0.6;
+  thread.to(
+    [side * edge, above + 0.5],
+    [side * edge, above + 0.16],
+    [side * (edge - 0.16), above],
+    [x + side * 0.3, above],
+  );
+}
+
 function threadPast(thread: Thread, row: Slot[], edge: number, portrait: boolean) {
   const [{ x, y, height }] = row;
   const level = y - height * 0.37;
   const marks = row.map((slot) => thread.touch(slot.x, level));
-  if (portrait) thread.to([x, y + height * 0.62], [x, y], [x, y - height * 0.6]);
-  else runAcross(thread, level, edge, row.map((slot) => slot.x));
+  if (portrait) {
+    comeAround(thread, row[0], edge);
+    thread.to([x, y + height * 0.5], [x, y], [x, y - height * 0.6]);
+  } else runAcross(thread, level, edge, row.map((slot) => slot.x));
   return marks;
 }
 
