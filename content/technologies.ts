@@ -1,5 +1,5 @@
 import {
-  siAmazonwebservices, siDocker, siExpo, siExpress, siFastapi, siFastify, siFirebase, siGit, siGithub, siGitlab, siGmail, siGooglecloud,
+  siAmazonwebservices, siDocker, siExpo, siExpress, siFastapi, siFastify, siFirebase, siGit, siGithub, siGo, siGitlab, siGmail, siGooglecloud,
   siJavascript, siLinkedin, siMongodb, siNextdotjs, siNodedotjs, siNpm, siNuxtdotjs,
   siOpencv, siOpenjdk, siPostgresql, siPostman, siPrisma, siPython, siQt, siReact, siReactquery, siRedis,
   siRedux, siSocketdotio, siSpringboot, siSqlite, siTailwindcss, siThreedotjs, siTypescript, siWebrtc,
@@ -10,6 +10,7 @@ const icons = {
   JavaScript: siJavascript,
   Python: siPython,
   Java: siOpenjdk,
+  Go: siGo,
   React: siReact,
   "Next.js": siNextdotjs,
   "Nuxt.js": siNuxtdotjs,

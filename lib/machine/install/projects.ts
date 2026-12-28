@@ -14,6 +14,7 @@ import { createLens } from "../parts/lens";
 import { createPanels } from "../parts/panels";
 import { createPulley } from "../parts/pulley";
 import { createRings } from "../parts/rings";
+import { createSeismograph } from "../parts/seismograph";
 import { createSwitcher } from "../parts/switcher";
 import { createTypewriter } from "../parts/typewriter";
 import { createWaveform } from "../parts/waveform";
@@ -28,6 +29,7 @@ const CONTRAPTIONS: Record<string, (station: Station) => Contraption> = {
   "lsccc-inventory": createCabinet,
   canpart: createPanels,
   pulseagent: createColumns,
+  quakebase: createSeismograph,
   refound: createLens,
   sniply: createAperture,
   slipway: createRings,

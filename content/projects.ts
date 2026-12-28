@@ -255,6 +255,36 @@ export const projects: Project[] = [
     screen: { kind: "page", src: "/media/pulseagent.webp", closeUp: "/media/close/pulseagent.webp" },
   },
   {
+    slug: "quakebase",
+    name: "Quakebase",
+    kind: "Database change tester",
+    group: "tools",
+    summary:
+      "Rehearses a database change on a temporary Postgres while simulated users are busy, then shows who got stuck, for how long and why.",
+    role: "Designed and built alone",
+    stack: ["Go", "PostgreSQL", "Docker"],
+    points: [
+      {
+        title: "See the freeze before users do",
+        text: "It starts its own Postgres, sends traffic from simulated users and runs the change in the middle. A replay shows every request that got stuck and the lock behind it.",
+      },
+      {
+        title: "Finds damage that raises no error",
+        text: "It compares the data before and after, tries the old and new app against the change, and stops it halfway to see what is left behind.",
+      },
+      {
+        title: "Catches the double tap",
+        text: "It plays the same action twice in many different orders, to find a payment that could go through two times.",
+      },
+      {
+        title: "Tried on real projects",
+        text: "It builds the databases of 17 open-source projects from their own history, and a GitHub Action can report on every pull request.",
+      },
+    ],
+    links: [{ label: "See the code", href: "https://github.com/PerryAlex-hub/quakebase" }],
+    screen: { kind: "page", src: "/media/quakebase.webp", closeUp: "/media/close/quakebase.webp" },
+  },
+  {
     slug: "refound",
     name: "ReFound",
     kind: "Campus lost and found",
