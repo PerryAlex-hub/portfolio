@@ -432,7 +432,7 @@ export const projects: Project[] = [
   },
 ];
 
-const FEATURED = ["qademy", "evexai", "tandem", "vitalscan"];
+const FEATURED = ["qademy", "evexai", "tandem", "quakebase"];
 
 export const featured = projects.filter(({ slug }) => FEATURED.includes(slug));
 
